@@ -1,4 +1,4 @@
-ARG ARTI_VER="2.8.0"
+ARG ARTI_VER="2.9.0"
 ARG LYREBIRD_VER="0.10.0"
 ARG ARTI_LINK="https://github.com/red-magic/arti-lyrebird-src/releases/download/arti-${ARTI_VER}-lyrebird-${LYREBIRD_VER}/arti-arti-v${ARTI_VER}.tar.gz"
 ARG LYREBIRD_LINK="https://github.com/red-magic/arti-lyrebird-src/releases/download/arti-${ARTI_VER}-lyrebird-${LYREBIRD_VER}/lyrebird-${LYREBIRD_VER}.tar.gz"
