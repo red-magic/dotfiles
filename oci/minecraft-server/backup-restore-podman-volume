@@ -11,7 +11,7 @@ usage() {
 }
 
 backup() {
-    if [ "$#" -ne 1 ]; then
+    if [[ "$#" -ne 1 ]]; then
         usage
         exit 1
     fi
@@ -44,27 +44,27 @@ backup() {
 }
 
 restore() {
-    if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
+    if [[ "$#" -lt 1 ]] || [[ "$#" -gt 2 ]]; then
         usage
         exit 1
     fi
 
     local file f
-    if [ "$#" -eq 2 ]; then
+    if [[ "$#" -eq 2 ]]; then
         file="$2"
-        if [ ! -f "${file}" ]; then
+        if [[ ! -f "${file}" ]]; then
             printf "Error: Archive %s not found\n" "${file}" >&2
             exit 1
         fi
     else
         file=""
         for f in "${backups_dir}"/*.tar.gz; do
-            [ -e "${f}" ] || continue
-            if [ -z "${file}" ] || [ "${f}" -nt "${file}" ]; then
+            [[ -e "${f}" ]] || continue
+            if [[ -z "${file}" ]] || [[ "${f}" -nt "${file}" ]]; then
                 file="${f}"
             fi
         done
-        if [ -z "${file}" ]; then
+        if [[ -z "${file}" ]]; then
             printf "Error: No backup file found\n" >&2
             exit 1
         fi
@@ -92,7 +92,7 @@ restore() {
     printf "Restored from: %s\n" "${file}"
 }
 
-if [ "$#" -eq 0 ]; then
+if [[ "$#" -eq 0 ]]; then
     usage
     exit 1
 fi
