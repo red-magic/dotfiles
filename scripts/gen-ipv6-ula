@@ -6,7 +6,7 @@ progname=${0##*/}
 
 export LC_ALL=C
 
-rand_hex=$(od -A n -N 5 -t x1 /dev/urandom | tr -d ' \n')
+rand_hex=$(od -A n -N 5 -t x1 /dev/urandom | tr -d '[:space:]')
 
 case $rand_hex in
     [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]) ;;
